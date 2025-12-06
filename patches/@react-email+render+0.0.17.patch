@@ -1,0 +1,469 @@
+diff --git a/node_modules/@react-email/render/package.json b/node_modules/@react-email/render/package.json
+index 3786f37..586b367 100644
+--- a/node_modules/@react-email/render/package.json
++++ b/node_modules/@react-email/render/package.json
+@@ -34,7 +34,7 @@
+     "pretty": ">= 1.0.0"
+   },
+   "peerDependencies": {
+-    "react": "^18.2.0",
++    "react": ">= 18",
+     "react-dom": "^18.2.0"
+   },
+   "peerDependenciesMeta": {
+diff --git a/node_modules/@react-email/render/dist/index.js b/node_modules/@react-email/render/dist/index.js
+index 4758d88..98a440e 100644
+--- a/node_modules/@react-email/render/dist/index.js
++++ b/node_modules/@react-email/render/dist/index.js
+@@ -10,7 +10,7 @@
+ var import_server = require("react-dom/server");
+ 
+ // src/index.tsx
+-var import_react_dom = require("react-dom");
++var import_react_dom = require("react-dom/client");
+ var pretty = __toESM(require("pretty"));
+ var render = (component, options) => {
+   const doctype = options?.doctype || "<!DOCTYPE html>";
+diff --git a/node_modules/@react-email/render/dist/index.mjs b/node_modules/@react-email/render/dist/index.mjs
+index 5240212..c336b9e 100644
+--- a/node_modules/@react-email/render/dist/index.mjs
++++ b/node_modules/@react-email/render/dist/index.mjs
+@@ -5,7 +5,7 @@
+ import { renderToStaticMarkup } from "react-dom/server";
+ 
+ // src/index.tsx
+-import { createRoot } from "react-dom";
++import { createRoot } from "react-dom/client";
+ import pretty from "pretty";
+ var render = (component, options) => {
+   const doctype = options?.doctype || "<!DOCTYPE html>";
+diff --git a/node_modules/@react-email/render/src/index.tsx b/node_modules/@react-email/render/src/index.tsx
+index 194a28f..021ca39 100644
+--- a/node_modules/@react-email/render/src/index.tsx
++++ b/node_modules/@react-email/render/src/index.tsx
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { createRoot } from 'react-dom';
++import { createRoot } from 'react-dom/client';
+ import { renderToStaticMarkup } from 'react-dom/server';
+ import pretty from 'pretty';
+ 
+diff --git a/node_modules/@react-email/render/dist/index.d.ts b/node_modules/@react-email/render/dist/index.d.ts
+index c8d7c2a..e3046f4 100644
+--- a/node_modules/@react-email/render/dist/index.d.ts
++++ b/node_modules/@react-email/render/dist/index.d.ts
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { createRoot } from 'react-dom';
++import { createRoot } from 'react-dom/client';
+ import { renderToStaticMarkup } from 'react-dom/server';
+ import pretty from 'pretty';
+ 
+diff --git a/node_modules/@react-email/components/package.json b/node_modules/@react-email/components/package.json
+index 5c85317..1333e6c 100644
+--- a/node_modules/@react-email/components/package.json
++++ b/node_modules/@react-email/components/package.json
+@@ -53,7 +53,7 @@
+     "@react-email/render": "0.0.16"
+   },
+   "peerDependencies": {
+-    "react": "^18.2.0"
++    "react": ">= 18"
+   },
+   "peerDependenciesMeta": {
+     "react": {
+diff --git a/node_modules/@react-email/components/dist/index.mjs b/node_modules/@react-email/components/dist/index.mjs
+index c543e33..bf431bd 100644
+--- a/node_modules/@react-email/components/dist/index.mjs
++++ b/node_modules/@react-email/components/dist/index.mjs
+@@ -1,6 +1,6 @@
+ // src/components/button.tsx
+ import * as React from "react";
+-import { Children } from "react";
++import { Children, isValidElement } from "react";
+ var Button = ({
+   pX = 20,
+   pY = 12,
+@@ -28,7 +28,7 @@
+ // src/components/hr.tsx
+ import * as React2 from "react";
+ var Hr = ({
+-  borderColor: borderColor2 = "#cccccc",
++  borderColor: borderColor2 = "#000000",
+   borderStyle = "solid",
+   borderWidth = 1,
+   ...props
+@@ -43,7 +43,7 @@
+ import * as React3 from "react";
+ var Html = ({ lang = "en", dir = "ltr", children }) => /* @__PURE__ */ React3.createElement("html", {
+   lang,
+-  dir
++  dir,
+ }, /* @__PURE__ */ React3.createElement(
+   "head",
+   null
+@@ -52,14 +52,14 @@
+ // src/components/head.tsx
+ import * as React4 from "react";
+ var Head = ({ children }) => {
+-  return /* @__PURE__ */ React4.createElement(React4.Fragment, null, Children.map(children, (child) => {
+-    if (React4.isValidElement(child)) {
++  return /* @__PURE__ */ React4.createElement(React4.Fragment, null, Children.map(children, (child) => {
++    if (isValidElement(child)) {
+       return child;
+     }
+-    return null;
++    return;
+   }));
+ };
+-
++Head.displayName = "Head";
+ 
+ // src/components/heading.tsx
+ import * as React5 from "react";
+@@ -75,7 +75,7 @@
+     fontWeight: "bold",
+     padding: "0",
+     ...style
+-  }
++  },
+ }, children));
+ 
+ // src/components/img.tsx
+@@ -99,13 +99,13 @@
+ // src/components/link.tsx
+ import * as React7 from "react";
+ var Link = ({
+-  href,
+   children,
+   style: style2,
+   target = "_blank",
+-  ...props
++  ...props
+ }) => /* @__PURE__ */ React7.createElement("a", {
+   ...props,
++  href: props.href,
+   target,
+   style: {
+     color: "#007bff",
+@@ -115,7 +115,7 @@
+ });
+ 
+ // src/components/preview.tsx
+-import * as React8 from "react";
++import React8 from "react";
+ var PREVIEW_MAX_LEN = 150;
+ var Preview = ({ children = "" }) => {
+   const previewText = typeof children === "string" ? children : children.toString();
+@@ -124,14 +124,14 @@
+     width: 1,
+     height: 1,
+     maxHeight: 1,
+-    maxWidth: 1,
++    maxWidth: 1,
+     overflow: "hidden",
+     display: "none",
+     msoHide: "all",
+     ...previewText.length > 0 && {
+       whiteSpace: "nowrap"
+     }
+-  }, previewText), /* @__PURE__ */ React8.createElement("div", {
++  }, previewText.substring(0, PREVIEW_MAX_LEN)), /* @__PURE__ */ React8.createElement("div", {
+     style: {
+       display: "none",
+       overflow: "hidden",
+@@ -155,7 +155,7 @@
+ var Text = ({
+   style: style2,
+   children,
+-  ...props
++  ...props
+ }) => /* @__PURE__ */ React10.createElement("p", {
+   ...props,
+   style: {
+@@ -165,7 +165,7 @@
+     lineHeight: "1.4",
+     margin: "0 0 15px 0",
+     ...style2
+-  }
++  },
+ }, children);
+ 
+ // src/components/container.tsx
+@@ -211,7 +211,7 @@
+     }
+     return;
+   }), /* @__PURE__ */ React13.createElement("td", {
+-    ...props
++    ...props,
+   }, children));
+ };
+ 
+@@ -220,11 +220,11 @@
+ import * as React14 from "react";
+ var Section = ({ children, ...props }) => {
+   return /* @__PURE__ */ React14.createElement("table", {
++    align: "center",
+     width: "100%",
+     ...props,
+     border: 0,
+-    cellPadding: "0",
+-    cellSpacing: "0",
++    cellPadding: 0,
++    cellSpacing: 0,
+     role: "presentation"
+   }, /* @__PURE__ */ React14.createElement("tbody", null, /* @__PURE__ */ React14.createElement("tr", null, children)));
+ };
+@@ -236,7 +236,7 @@
+   height: "100%",
+   style: {
+     ...style2
+-  }
++  },
+ }, children));
+ 
+ // src/components/font.tsx
+@@ -244,14 +244,14 @@
+ var Font = ({
+   fontFamily,
+   fallbackFontFamily,
+-  webFont,
++  webFont,
+   fontStyle = "normal",
+-  fontWeight = 400
++  fontWeight = 400,
+ }) => {
+   const src = webFont ? `src: url(${webFont.url}) format('${webFont.format}');` : "";
+   return /* @__PURE__ */ React17.createElement("style", {
+     dangerouslySetInnerHTML: {
+-      __html: `@font-face {
++      __html: `@font-face {
+           font-family: '${fontFamily}';
+           font-style: ${fontStyle};
+           font-weight: ${fontWeight};
+@@ -259,9 +259,9 @@
+           mso-font-alt: '${Array.isArray(fallbackFontFamily) ? fallbackFontFamily[0] : fallbackFontFamily}';
+         }
+ 
+-        * {
++        * {
+           font-family: '${fontFamily}', ${Array.isArray(fallbackFontFamily) ? fallbackFontFamily.join(", ") : fallbackFontFamily};
+-        }`
++        }`,
+     }
+   });
+ };
+diff --git a/node_modules/@react-email/components/dist/index.js b/node_modules/@react-email/components/dist/index.js
+index f30f6a2..3f3b92d 100644
+--- a/node_modules/@react-email/components/dist/index.js
++++ b/node_modules/@react-email/components/dist/index.js
+@@ -10,7 +10,7 @@
+ 
+ // src/components/button.tsx
+ var React = __toESM(require("react"));
+-var { Children } = require("react");
++var { Children: Children, isValidElement } = require("react");
+ var Button = ({
+   pX = 20,
+   pY = 12,
+@@ -38,7 +38,7 @@
+ // src/components/hr.tsx
+ var React2 = __toESM(require("react"));
+ var Hr = ({
+-  borderColor: borderColor2 = "#cccccc",
++  borderColor: borderColor2 = "#000000",
+   borderStyle = "solid",
+   borderWidth = 1,
+   ...props
+@@ -53,14 +53,14 @@
+ var React3 = __toESM(require("react"));
+ var Html = ({ lang = "en", dir = "ltr", children }) => /* @__PURE__ */ React3.createElement("html", {
+   lang,
+-  dir
++  dir,
+ }, /* @__PURE__ */ React3.createElement(
+   "head",
+   null
+ ), /* @__PURE__ */ React3.createElement("body", null, children));
+ 
+ // src/components/head.tsx
+-var React4 = __toESM(require("react"), 1);
++var React4 = __toESM(require("react"));
+ var Head = ({ children }) => {
+   return /* @__PURE__ */ React4.createElement(React4.Fragment, null, Children.map(children, (child) => {
+     if (isValidElement(child)) {
+       return child;
+     }
+-    return null;
++    return;
+   }));
+ };
++Head.displayName = "Head";
+ 
+ // src/components/heading.tsx
+ var React5 = __toESM(require("react"));
+@@ -76,7 +76,7 @@
+     fontWeight: "bold",
+     padding: "0",
+     ...style
+-  }
++  },
+ }, children));
+ 
+ // src/components/img.tsx
+@@ -100,13 +100,13 @@
+ // src/components/link.tsx
+ var React7 = __toESM(require("react"));
+ var Link = ({
+-  href,
+   children,
+   style: style2,
+   target = "_blank",
+-  ...props
++  ...props
+ }) => /* @__PURE__ */ React7.createElement("a", {
+   ...props,
++  href: props.href,
+   target,
+   style: {
+     color: "#007bff",
+@@ -116,7 +116,7 @@
+ });
+ 
+ // src/components/preview.tsx
+-var React8 = __toESM(require("react"));
++var React8 = __toESM(require("react"), 1);
+ var PREVIEW_MAX_LEN = 150;
+ var Preview = ({ children = "" }) => {
+   const previewText = typeof children === "string" ? children : children.toString();
+@@ -125,14 +125,14 @@
+     width: 1,
+     height: 1,
+     maxHeight: 1,
+-    maxWidth: 1,
++    maxWidth: 1,
+     overflow: "hidden",
+     display: "none",
+     msoHide: "all",
+     ...previewText.length > 0 && {
+       whiteSpace: "nowrap"
+     }
+-  }, previewText), /* @__PURE__ */ React8.createElement("div", {
++  }, previewText.substring(0, PREVIEW_MAX_LEN)), /* @__PURE__ */ React8.createElement("div", {
+     style: {
+       display: "none",
+       overflow: "hidden",
+@@ -156,7 +156,7 @@
+ var Text = ({
+   style: style2,
+   children,
+-  ...props
++  ...props
+ }) => /* @__PURE__ */ React10.createElement("p", {
+   ...props,
+   style: {
+@@ -166,7 +166,7 @@
+     lineHeight: "1.4",
+     margin: "0 0 15px 0",
+     ...style2
+-  }
++  },
+ }, children);
+ 
+ // src/components/container.tsx
+@@ -212,7 +212,7 @@
+     }
+     return;
+   }), /* @__PURE__ */ React13.createElement("td", {
+-    ...props
++    ...props,
+   }, children));
+ };
+ 
+@@ -221,11 +221,11 @@
+ var React14 = __toESM(require("react"));
+ var Section = ({ children, ...props }) => {
+   return /* @__PURE__ */ React14.createElement("table", {
++    align: "center",
+     width: "100%",
+     ...props,
+     border: 0,
+-    cellPadding: "0",
+-    cellSpacing: "0",
++    cellPadding: 0,
++    cellSpacing: 0,
+     role: "presentation"
+   }, /* @__PURE__ */ React14.createElement("tbody", null, /* @__PURE__ */ React14.createElement("tr", null, children)));
+ };
+@@ -237,7 +237,7 @@
+   height: "100%",
+   style: {
+     ...style2
+-  }
++  },
+ }, children));
+ 
+ // src/components/font.tsx
+@@ -245,14 +245,14 @@
+ var Font = ({
+   fontFamily,
+   fallbackFontFamily,
+-  webFont,
++  webFont,
+   fontStyle = "normal",
+-  fontWeight = 400
++  fontWeight = 400,
+ }) => {
+   const src = webFont ? `src: url(${webFont.url}) format('${webFont.format}');` : "";
+   return /* @__PURE__ */ React17.createElement("style", {
+     dangerouslySetInnerHTML: {
+-      __html: `@font-face {
++      __html: `@font-face {
+            font-family: '${fontFamily}';
+            font-style: ${fontStyle};
+            font-weight: ${fontWeight};
+@@ -260,9 +260,9 @@
+            mso-font-alt: '${Array.isArray(fallbackFontFamily) ? fallbackFontFamily[0] : fallbackFontFamily}';
+          }
+ 
+-         * {
++         * {
+            font-family: '${fontFamily}', ${Array.isArray(fallbackFontFamily) ? fallbackFontFamily.join(", ") : fallbackFontFamily};
+-         }`
++         }`,
+     }
+   });
+ };
+diff --git a/node_modules/@react-email/components/dist/index.d.ts b/node_modules/@react-email/components/dist/index.d.ts
+index e56d56d..f03d987 100644
+--- a/node_modules/@react-email/components/dist/index.d.ts
++++ b/node_modules/@react-email/components/dist/index.d.ts
+@@ -1,5 +1,5 @@
+ import * as React from 'react';
+-import { FC, PropsWithChildren, ReactElement, ReactNode } from 'react';
++import { FC, PropsWithChildren, ReactElement, ReactNode, JSX } from 'react';
+ 
+ type TailwindStyle = {
+     [key: string]: string | number;
+@@ -48,7 +48,9 @@
+     [key: string]: unknown;
+ }
+ declare const Html: FC<Readonly<PropsWithChildren<HtmlProps>>>;
+-
+-declare const Head: ({ children }: PropsWithChildren) => React.JSX.Element;
++interface HeadProps extends PropsWithChildren {
++}
++declare const Head: React.FC<HeadProps>;
+ 
+ type HeadingProps = PropsWithChildren<{
+     as?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+@@ -90,7 +92,7 @@
+     [key: string]: unknown;
+ }
+ declare const Link: FC<Readonly<PropsWithChildren<LinkProps>>>;
+-
++declare const Preview: React.ForwardRefExoticComponent<Omit<React.RefAttributes<unknown>, "ref"> & PropsWithChildren<{}>>;
+-declare const Preview: ({ children }: PropsWithChildren) => React.JSX.Element;
+ 
+ type RowProps = PropsWithChildren<{
+     style?: React.CSSProperties;

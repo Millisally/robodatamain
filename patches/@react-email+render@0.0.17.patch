@@ -1,0 +1,12 @@
+diff --git a/node_modules/@react-email/render/package.json b/node_modules/@react-email/render/package.json
+index 8fd6807..47f4f60 100644
+--- a/node_modules/@react-email/render/package.json
++++ b/node_modules/@react-email/render/package.json
+@@ -28,6 +28,6 @@
+     "react-dom": "18.2.0"
+   },
+   "peerDependencies": {
+-    "react": "^18.2.0"
++    "react": ">=18"
+   }
+ }

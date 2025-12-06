@@ -25,7 +25,8 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Send } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useTransition } from 'react';
+import { sendEmail } from '@/app/actions/send-email.tsx';
 
 const formSchema = z.object({
   modelType: z.string().min(3, 'Please describe your model type.'),
@@ -58,7 +59,7 @@ const radioOptions = {
 
 export function RequestForm() {
   const { toast } = useToast();
-  const [loading, setLoading] = useState(false);
+  const [isPending, startTransition] = useTransition();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -73,18 +74,23 @@ export function RequestForm() {
   });
 
   const onSubmit: SubmitHandler<FormValues> = (data) => {
-    setLoading(true);
-    console.log(data);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setLoading(false);
-      toast({
-        title: 'Request Submitted!',
-        description: 'A data specialist will reach out within 24 hours.',
-      });
-      form.reset();
-    }, 1500);
+    startTransition(async () => {
+      const { success, message } = await sendEmail(data);
+
+      if (success) {
+        toast({
+          title: 'Request Submitted!',
+          description: 'A data specialist will reach out within 24 hours.',
+        });
+        form.reset();
+      } else {
+        toast({
+          variant: 'destructive',
+          title: 'An Error Occurred',
+          description: message || 'Failed to submit the request. Please try again.',
+        });
+      }
+    });
   };
 
   return (
@@ -258,8 +264,8 @@ export function RequestForm() {
               </div>
 
               <div className="pt-8">
-                <Button type="submit" size="lg" className="w-full md:w-auto" disabled={loading}>
-                  {loading ? (
+                <Button type="submit" size="lg" className="w-full md:w-auto" disabled={isPending}>
+                  {isPending ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                       Submitting...
