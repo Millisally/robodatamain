@@ -26,7 +26,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2, Send } from 'lucide-react';
 import { useState, useTransition } from 'react';
-import { sendEmail } from '@/app/actions/send-email.tsx';
+import { sendEmail } from '@/app/actions/send-email';
 
 const formSchema = z.object({
   modelType: z.string().min(3, 'Please describe your model type.'),
