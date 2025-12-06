@@ -13,10 +13,10 @@ export function Footer() {
         </div>
         <div className="flex items-center gap-4 text-sm text-muted-foreground">
           <Link href="/terms" className="hover:text-primary hover:underline">
-            Terms of Service
+            Terms
           </Link>
           <Link href="/privacy" className="hover:text-primary hover:underline">
-            Privacy Policy
+            Privacy
           </Link>
         </div>
       </div>

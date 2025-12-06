@@ -13,6 +13,7 @@ export default function PrivacyPage() {
             <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl lg:text-6xl font-headline">
               Privacy Policy
             </h1>
+            <p className="mt-2 text-muted-foreground">Last updated: December 6, 2025</p>
             <div className="mt-8 space-y-6 text-muted-foreground">
                 <p>
                     This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.
