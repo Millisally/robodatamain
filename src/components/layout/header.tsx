@@ -12,7 +12,7 @@ export function Header() {
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-2">
           <Button asChild>
-            <Link href="#request-form">
+            <Link href="https://forms.gle/bofEpqsPsjxXH8X19" target="_blank">
               Request a Quote
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>

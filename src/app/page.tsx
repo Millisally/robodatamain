@@ -5,9 +5,9 @@ import { DataTypes } from '@/components/sections/data-types';
 import { WhyChooseUs } from '@/components/sections/why-choose-us';
 import { ProgressTracking } from '@/components/sections/progress-tracking';
 import { CtaSection } from '@/components/sections/cta-section';
-import { RequestForm } from '@/components/sections/request-form';
 import { ZeroRisk } from '@/components/sections/zero-risk';
 import { Separator } from '@/components/ui/separator';
+import { DatasetCuration } from '@/components/sections/dataset-curation';
 
 export default function Home() {
   return (
@@ -20,8 +20,10 @@ export default function Home() {
             <DataTypes />
             <WhyChooseUs />
             <ProgressTracking />
+            <Separator />
+            <DatasetCuration />
+            <Separator />
             <CtaSection />
-            <RequestForm />
             <ZeroRisk />
           </div>
         </div>

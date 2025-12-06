@@ -30,7 +30,7 @@ export function Hero() {
           </p>
           <div className="mt-6">
             <Button size="lg" asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
-              <Link href="#request-form">Get a Custom Dataset Quote</Link>
+              <Link href="https://forms.gle/bofEpqsPsjxXH8X19" target="_blank">Get a Custom Dataset Quote</Link>
             </Button>
           </div>
         </div>
