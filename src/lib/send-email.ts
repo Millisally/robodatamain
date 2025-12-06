@@ -3,16 +3,17 @@ import { Resend } from 'resend';
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export interface SendEmailOptions {
-    to: string;
-    subject: string;
-    html: string;
-    replyTo?: string;
+  from: string;
+  to: string;
+  subject: string;
+  html: string;
+  replyTo?: string;
 }
 
 export async function sendEmail(options: SendEmailOptions) {
   try {
     await resend.emails.send({
-      from: 'onboarding@resend.dev',
+      from: options.from,
       to: options.to,
       subject: options.subject,
       html: options.html,

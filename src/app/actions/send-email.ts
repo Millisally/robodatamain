@@ -1,37 +1,27 @@
 'use server';
 
 import { z } from 'zod';
-import { ai } from '@/ai/genkit';
 import { sendEmail as sendEmailService } from '@/lib/send-email';
 
-const SendEmailSchema = z.object({
-  to: z.string(),
-  subject: z.string(),
-  html: z.string(),
-  replyTo: z.string().optional(),
-});
-
-const sendEmailTool = ai.defineTool(
-  {
-    name: 'sendEmail',
-    description: 'Send an email',
-    inputSchema: SendEmailSchema,
-    outputSchema: z.void(),
-  },
-  async (options) => {
-    await sendEmailService(options);
-  }
-);
-
-
 const formSchema = z.object({
-  modelType: z.string(),
-  tasks: z.string(),
-  viewType: z.string(),
-  dataAmount: z.string(),
-  budget: z.string(),
-  name: z.string(),
-  email: z.string().email(),
+  modelType: z.string().min(1, { message: 'Please describe your model type.' }),
+  tasks: z.string().min(1, { message: 'Please describe the tasks needed.' }),
+  viewType: z.enum([
+    'Egocentric (POV)',
+    'Hands-only',
+    'Multi-angle',
+    'Full scene view',
+    'Not sure yet',
+  ]),
+  dataAmount: z.enum([
+    '<50 hours',
+    '50-200 hours',
+    '200-1,000 hours',
+    '1,000+ hours',
+  ]),
+  budget: z.enum(['<$5k', '$5k-$20k', '$20k-$100k', '$100k+']),
+  name: z.string().min(2, { message: 'Name is required.' }),
+  email: z.string().email({ message: 'Invalid email address.' }),
   company: z.string().optional(),
 });
 
@@ -41,7 +31,9 @@ export async function sendEmail(data: SendEmailInput) {
   try {
     const validation = formSchema.safeParse(data);
     if (!validation.success) {
-      return { success: false, message: 'Invalid form data.' };
+      // Taking the first error, but you could aggregate them
+      const firstError = validation.error.errors[0];
+      return { success: false, message: firstError?.message || 'Invalid form data.' };
     }
 
     const {
@@ -55,8 +47,6 @@ export async function sendEmail(data: SendEmailInput) {
       budget,
     } = validation.data;
 
-    // This is a simple HTML template for the email.
-    // In a real app, you would use a library like react-email for better templates.
     const emailHtml = `
       <h1>New Quote Request</h1>
       <p>You have received a new quote request with the following details:</p>
@@ -72,11 +62,12 @@ export async function sendEmail(data: SendEmailInput) {
       </ul>
     `;
 
-    await sendEmailTool({
-        to: 'modesigns101@gmail.com',
-        subject: `New Quote Request from ${name}`,
-        html: emailHtml,
-        replyTo: email,
+    await sendEmailService({
+      to: 'kuafund@gmail.com',
+      from: 'onboarding@resend.dev',
+      subject: `New Quote Request from ${name}`,
+      html: emailHtml,
+      replyTo: email,
     });
 
     return { success: true, message: 'Email sent successfully.' };
