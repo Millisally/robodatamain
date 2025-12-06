@@ -4,7 +4,6 @@ import { Hero } from '@/components/sections/hero';
 import { DataTypes } from '@/components/sections/data-types';
 import { WhyChooseUs } from '@/components/sections/why-choose-us';
 import { ProgressTracking } from '@/components/sections/progress-tracking';
-import { DatasetCuration } from '@/components/sections/dataset-curation';
 import { CtaSection } from '@/components/sections/cta-section';
 import { RequestForm } from '@/components/sections/request-form';
 import { ZeroRisk } from '@/components/sections/zero-risk';
@@ -21,7 +20,6 @@ export default function Home() {
             <DataTypes />
             <WhyChooseUs />
             <ProgressTracking />
-            <DatasetCuration />
             <CtaSection />
             <RequestForm />
             <ZeroRisk />
