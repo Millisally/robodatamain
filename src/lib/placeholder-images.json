@@ -1,3 +1,22 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-robotics",
+      "description": "A robotic arm performing a delicate task.",
+      "imageUrl": "https://images.unsplash.com/photo-1581090464777-f3220bbe1b8b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyb2JvdCUyMGFybXxlbnwwfHx8fDE3NjQ5NTYwMDN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robot arm"
+    },
+    {
+      "id": "why-us-data",
+      "description": "A diverse team collaborating around a table with data visualizations.",
+      "imageUrl": "https://images.unsplash.com/photo-1745847768367-893e989d3a98?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxkYXRhJTIwdGVhbXxlbnwwfHx8fDE3NjUwMTg4Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data team"
+    },
+    {
+      "id": "progress-dashboard",
+      "description": "A modern dashboard showing data analytics and progress charts.",
+      "imageUrl": "https://images.unsplash.com/photo-1556155092-490a1ba16284?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YW5hbHl0aWNzJTIwZGFzaGJvYXJkfGVufDB8fHx8MTc2NDk1NTA3Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "analytics dashboard"
+    }
+  ]
 }
